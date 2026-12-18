@@ -1,0 +1,66 @@
+[gd_scene format=3 uid="uid://tmpuwckslwul"]
+
+[ext_resource type="Script" uid="uid://byst3lmmmnvju" path="res://scripts/menu.gd" id="1_rw4p8"]
+[ext_resource type="Texture2D" uid="uid://pc7ahrunkbf4" path="res://assets/sprites/Mario_Big_Idle.png" id="2_4wp00"]
+
+[node name="Menu" type="Control" unique_id=1777939773]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+script = ExtResource("1_rw4p8")
+
+[node name="Background" type="ColorRect" parent="." unique_id=1492273371]
+layout_mode = 0
+offset_right = 320.0
+offset_bottom = 180.0
+color = Color(0.360784, 0.580392, 0.988235, 1)
+
+[node name="Title" type="Label" parent="." unique_id=1955599245]
+layout_mode = 0
+offset_top = 22.0
+offset_right = 320.0
+offset_bottom = 54.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_constants/shadow_offset_x = 2
+theme_override_constants/shadow_offset_y = 2
+theme_override_font_sizes/font_size = 24
+text = "Супер Марио"
+horizontal_alignment = 1
+
+[node name="Mario" type="Sprite2D" parent="." unique_id=182783696]
+position = Vector2(52.000004, 98.00001)
+scale = Vector2(3, 3)
+texture = ExtResource("2_4wp00")
+
+[node name="Play" type="Button" parent="." unique_id=966341278]
+layout_mode = 0
+offset_left = 120.0
+offset_top = 78.0
+offset_right = 220.0
+offset_bottom = 106.0
+theme_override_font_sizes/font_size = 12
+text = "Играть"
+
+[node name="Quit" type="Button" parent="." unique_id=421778652]
+layout_mode = 0
+offset_left = 120.0
+offset_top = 110.0
+offset_right = 220.0
+offset_bottom = 138.0
+theme_override_font_sizes/font_size = 12
+text = "Выход"
+
+[node name="Hint" type="Label" parent="." unique_id=1357069038]
+layout_mode = 0
+offset_top = 158.0
+offset_right = 320.0
+offset_bottom = 178.0
+theme_override_colors/font_color = Color(1, 1, 1, 0.8)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_constants/shadow_offset_x = 1
+theme_override_constants/shadow_offset_y = 1
+theme_override_font_sizes/font_size = 8
+text = "стрелки — идти   shift — бежать   space — прыжок"
+horizontal_alignment = 1

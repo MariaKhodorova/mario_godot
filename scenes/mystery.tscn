@@ -1,0 +1,19 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://scripts/block.gd" id="1_i7eud"]
+[ext_resource type="Texture2D" path="res://assets/sprites/MysteryBlock.png" id="2_8cko8"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_wxwqp"]
+size = Vector2(16, 16)
+
+[node name="MysteryBlock" type="StaticBody2D"]
+z_index = 1
+collision_mask = 0
+script = ExtResource("1_i7eud")
+kind = "mystery"
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("2_8cko8")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_wxwqp")

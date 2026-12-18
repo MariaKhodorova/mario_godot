@@ -1,0 +1,32 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://scripts/enemy.gd" id="1_27uoa"]
+[ext_resource type="Texture2D" path="res://assets/sprites/Koopa_Walk1.png" id="2_ftiue"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_78i7e"]
+size = Vector2(12, 22)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_xupw7"]
+size = Vector2(18, 20)
+
+[node name="Koopa" type="CharacterBody2D"]
+z_index = 2
+collision_layer = 4
+script = ExtResource("1_27uoa")
+kind = "koopa"
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("2_ftiue")
+offset = Vector2(0, -12)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, -11)
+shape = SubResource("RectangleShape2D_78i7e")
+
+[node name="Hurt" type="Area2D" parent="."]
+collision_layer = 0
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hurt"]
+position = Vector2(0, -10)
+shape = SubResource("RectangleShape2D_xupw7")

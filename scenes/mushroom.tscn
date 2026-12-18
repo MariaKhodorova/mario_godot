@@ -1,0 +1,31 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://scripts/mushroom.gd" id="1_owki4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/MagicMushroom.png" id="2_5msu1"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_auyd4"]
+size = Vector2(14, 14)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_xhqw2"]
+size = Vector2(14, 14)
+
+[node name="Mushroom" type="CharacterBody2D"]
+z_index = 2
+collision_layer = 4
+script = ExtResource("1_owki4")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("2_5msu1")
+offset = Vector2(0, -8)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, -7)
+shape = SubResource("RectangleShape2D_auyd4")
+
+[node name="Hurt" type="Area2D" parent="."]
+collision_layer = 0
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hurt"]
+position = Vector2(0, -7)
+shape = SubResource("RectangleShape2D_xhqw2")
