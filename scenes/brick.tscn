@@ -1,19 +1,21 @@
-[gd_scene load_steps=4 format=3]
+[gd_scene format=3 uid="uid://b8oj3opv18raj"]
 
-[ext_resource type="Script" path="res://scripts/block.gd" id="1_lblcl"]
-[ext_resource type="Texture2D" path="res://assets/sprites/Brick.png" id="2_h80ix"]
+[ext_resource type="Script" uid="uid://k3c2tnq63kjj" path="res://scripts/block.gd" id="1_lblcl"]
+[ext_resource type="Texture2D" uid="uid://bc0tvnuytc542" path="res://assets/sprites/Brick.png" id="2_h80ix"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_c7ucr"]
 size = Vector2(16, 16)
 
-[node name="Brick" type="StaticBody2D"]
+[node name="Brick" type="StaticBody2D" unique_id=66568830]
 z_index = 1
 collision_mask = 0
 script = ExtResource("1_lblcl")
-kind = "brick"
 
-[node name="Sprite2D" type="Sprite2D" parent="."]
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=726089950]
+texture_filter = 2
+position = Vector2(0, 0.49999917)
+scale = Vector2(0.25, 0.35937497)
 texture = ExtResource("2_h80ix")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1773000763]
 shape = SubResource("RectangleShape2D_c7ucr")

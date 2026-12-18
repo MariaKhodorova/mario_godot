@@ -12,8 +12,10 @@ collision_layer = 2
 script = ExtResource("1_g025x")
 
 [node name="Sprite2D" type="Sprite2D" parent="."]
+texture_filter = 2
+scale = Vector2(0.25, 0.25)
 texture = ExtResource("2_ok3y0")
-offset = Vector2(0, -8)
+offset = Vector2(0, -32)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
 position = Vector2(0, -8)

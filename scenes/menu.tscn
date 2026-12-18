@@ -1,40 +1,43 @@
 [gd_scene format=3 uid="uid://tmpuwckslwul"]
 
 [ext_resource type="Script" uid="uid://byst3lmmmnvju" path="res://scripts/menu.gd" id="1_rw4p8"]
-[ext_resource type="Texture2D" uid="uid://pc7ahrunkbf4" path="res://assets/sprites/Mario_Big_Idle.png" id="2_4wp00"]
+[ext_resource type="Texture2D" uid="uid://cgq5nlm7gyn42" path="res://assets/sprites/Mario_Big_Idle.png" id="2_4wp00"]
+[ext_resource type="Texture2D" uid="uid://bj3g3lcn71kf7" path="res://assets/sprites/Koopa_Walk1.png" id="3_mhnvy"]
+[ext_resource type="Texture2D" uid="uid://br0yl864jo44q" path="res://assets/sprites/Goomba_Walk1.png" id="4_4ytvr"]
 
-[node name="Menu" type="Control" unique_id=1777939773]
+[node name="Menu" type="Control" unique_id=1366353310]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 script = ExtResource("1_rw4p8")
 
-[node name="Background" type="ColorRect" parent="." unique_id=1492273371]
+[node name="Background" type="ColorRect" parent="." unique_id=204995303]
 layout_mode = 0
 offset_right = 320.0
 offset_bottom = 180.0
 color = Color(0.360784, 0.580392, 0.988235, 1)
 
-[node name="Title" type="Label" parent="." unique_id=1955599245]
+[node name="Title" type="Label" parent="." unique_id=1127496471]
 layout_mode = 0
-offset_top = 22.0
-offset_right = 320.0
-offset_bottom = 54.0
+offset_left = 9.0
+offset_top = 16.0
+offset_right = 329.0
+offset_bottom = 58.0
 theme_override_colors/font_color = Color(1, 1, 1, 1)
 theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
 theme_override_constants/shadow_offset_x = 2
 theme_override_constants/shadow_offset_y = 2
-theme_override_font_sizes/font_size = 24
-text = "Супер Марио"
+theme_override_font_sizes/font_size = 30
+text = "Марио"
 horizontal_alignment = 1
 
-[node name="Mario" type="Sprite2D" parent="." unique_id=182783696]
-position = Vector2(52.000004, 98.00001)
-scale = Vector2(3, 3)
+[node name="Mario" type="Sprite2D" parent="." unique_id=1504300387]
+position = Vector2(57.75, 104)
+scale = Vector2(0.8359375, 0.67187494)
 texture = ExtResource("2_4wp00")
 
-[node name="Play" type="Button" parent="." unique_id=966341278]
+[node name="Play" type="Button" parent="." unique_id=1027883575]
 layout_mode = 0
 offset_left = 120.0
 offset_top = 78.0
@@ -43,7 +46,7 @@ offset_bottom = 106.0
 theme_override_font_sizes/font_size = 12
 text = "Играть"
 
-[node name="Quit" type="Button" parent="." unique_id=421778652]
+[node name="Quit" type="Button" parent="." unique_id=1319147588]
 layout_mode = 0
 offset_left = 120.0
 offset_top = 110.0
@@ -52,15 +55,12 @@ offset_bottom = 138.0
 theme_override_font_sizes/font_size = 12
 text = "Выход"
 
-[node name="Hint" type="Label" parent="." unique_id=1357069038]
-layout_mode = 0
-offset_top = 158.0
-offset_right = 320.0
-offset_bottom = 178.0
-theme_override_colors/font_color = Color(1, 1, 1, 0.8)
-theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
-theme_override_constants/shadow_offset_x = 1
-theme_override_constants/shadow_offset_y = 1
-theme_override_font_sizes/font_size = 8
-text = "стрелки — идти   shift — бежать   space — прыжок"
-horizontal_alignment = 1
+[node name="KoopaWalk1" type="Sprite2D" parent="." unique_id=789769276]
+position = Vector2(262, 139)
+scale = Vector2(0.65625, 0.53125)
+texture = ExtResource("3_mhnvy")
+
+[node name="GoombaWalk1" type="Sprite2D" parent="." unique_id=311172483]
+position = Vector2(283, 87.00001)
+scale = Vector2(0.640625, 0.5625)
+texture = ExtResource("4_4ytvr")

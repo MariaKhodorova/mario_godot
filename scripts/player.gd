@@ -45,11 +45,11 @@ func _apply_size() -> void:
 	if big:
 		rect.size = Vector2(10, 30)
 		shape.position = Vector2(0, -15)
-		sprite.offset = Vector2(0, -16)
+		sprite.offset = Vector2(0, -64)
 	else:
 		rect.size = Vector2(10, 16)
 		shape.position = Vector2(0, -8)
-		sprite.offset = Vector2(0, -8)
+		sprite.offset = Vector2(0, -32)
 	shape.shape = rect
 
 
