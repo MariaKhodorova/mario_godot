@@ -1,5 +1,4 @@
 extends CharacterBody2D
-## Гумба и купа. Ходят, умирают от прыжка сверху. Вид врага задаётся в сцене.
 
 const GRAVITY := 900.0
 
@@ -23,6 +22,7 @@ var shell := false
 var vanish := 0.0
 var timer := 0.0
 var main = null
+var offsets := {}
 
 @onready var sprite := $Sprite2D
 @onready var shape := $CollisionShape2D
@@ -34,7 +34,31 @@ func _ready() -> void:
 	hurt.body_entered.connect(_on_touch)
 	sprite.scale = Vector2(0.25, 0.25)
 	sprite.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
+	for tex in [GOOMBA[0], GOOMBA[1], GOOMBA_FLAT, KOOPA[0], KOOPA[1], KOOPA_SHELL]:
+		offsets[tex] = _calc_bottom_offset(tex)
 	_apply_pose()
+
+
+func _calc_bottom_offset(tex: Texture2D) -> float:
+	var img := tex.get_image()
+	var h := img.get_height()
+	var w := img.get_width()
+	var bottom := h - 1
+	for y in range(h - 1, -1, -1):
+		var found := false
+		for x in range(w):
+			if img.get_pixel(x, y).a > 0.05:
+				bottom = y
+				found = true
+				break
+		if found:
+			break
+	return h * 0.5 - (bottom + 1)
+
+
+func _set_tex(tex: Texture2D) -> void:
+	sprite.texture = tex
+	sprite.offset = Vector2(0, offsets.get(tex, -tex.get_height() * 0.5))
 
 
 func _apply_pose() -> void:
@@ -42,13 +66,11 @@ func _apply_pose() -> void:
 	if kind == "koopa":
 		rect.size = Vector2(12, 22)
 		shape.position = Vector2(0, -11)
-		sprite.offset = Vector2(0, -48)
-		sprite.texture = KOOPA_SHELL if shell else KOOPA[0]
+		_set_tex(KOOPA_SHELL if shell else KOOPA[0])
 	else:
 		rect.size = Vector2(14, 16)
 		shape.position = Vector2(0, -8)
-		sprite.offset = Vector2(0, -32)
-		sprite.texture = GOOMBA[0]
+		_set_tex(GOOMBA[0])
 	shape.shape = rect
 
 
@@ -71,9 +93,9 @@ func _physics_process(delta: float) -> void:
 
 	timer += delta
 	if not shell and kind == "goomba":
-		sprite.texture = GOOMBA[int(timer / 0.18) % 2]
+		_set_tex(GOOMBA[int(timer / 0.18) % 2])
 	elif not shell and kind == "koopa":
-		sprite.texture = KOOPA[int(timer / 0.18) % 2]
+		_set_tex(KOOPA[int(timer / 0.18) % 2])
 		sprite.flip_h = dir > 0
 
 
@@ -92,7 +114,7 @@ func _stomp(body) -> void:
 	if kind == "goomba":
 		dead = true
 		vanish = 0.4
-		sprite.texture = GOOMBA_FLAT
+		_set_tex(GOOMBA_FLAT)
 		if main != null:
 			main.add_score(100)
 	elif shell:
@@ -102,8 +124,7 @@ func _stomp(body) -> void:
 			main.add_score(200)
 	else:
 		shell = true
-		sprite.texture = KOOPA_SHELL
-		sprite.offset = Vector2(0, -48)
+		_set_tex(KOOPA_SHELL)
 		var rect := RectangleShape2D.new()
 		rect.size = Vector2(14, 16)
 		shape.set_deferred("shape", rect)

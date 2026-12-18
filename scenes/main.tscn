@@ -15,7 +15,8 @@
 [ext_resource type="Texture2D" uid="uid://bxdbg1resivmd" path="res://assets/sprites/FlagPole.png" id="13_lfb78"]
 [ext_resource type="Texture2D" uid="uid://bkpnvsgm8pkaq" path="res://assets/sprites/Flag.png" id="14_68qtp"]
 [ext_resource type="Texture2D" uid="uid://bvhjjxyjoyxqk" path="res://assets/sprites/Castle.png" id="15_yjy2q"]
-[ext_resource type="PackedScene" path="res://scenes/player.tscn" id="16_bxt2t"]
+[ext_resource type="PackedScene" uid="uid://tv243vhv4nrn" path="res://scenes/player.tscn" id="16_bxt2t"]
+[ext_resource type="FontFile" uid="uid://bnubox2fg01fg" path="res://assets/font/RubikBubbles-Regular.ttf" id="18_dp3eg"]
 [ext_resource type="Texture2D" uid="uid://c228jncmgm3ys" path="res://assets/sprites/Land.png" id="18_land"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_hkktc"]
@@ -31,31 +32,31 @@ size = Vector2(2112, 32)
 size = Vector2(32, 24)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_i0rq8"]
-size = Vector2(32, 40)
+size = Vector2(32, 41)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_sd100"]
-size = Vector2(32, 56)
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_11yyf"]
 size = Vector2(32, 57)
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_11yyf"]
+size = Vector2(32, 58)
+
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_3kkpj"]
-size = Vector2(32, 42)
+size = Vector2(32, 41)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_0pwp6"]
-size = Vector2(32, 24)
+size = Vector2(32, 25)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_k6tuj"]
-size = Vector2(16, 16)
+size = Vector2(16, 15)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_vkgvm"]
-size = Vector2(16, 16)
+size = Vector2(16, 14)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_y2ehx"]
 size = Vector2(16, 16)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_qdvhw"]
-size = Vector2(16, 9)
+size = Vector2(16, 13)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ligu8"]
 size = Vector2(16, 16)
@@ -64,7 +65,7 @@ size = Vector2(16, 16)
 size = Vector2(16, 16)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_0rbjc"]
-size = Vector2(16, 11)
+size = Vector2(16, 13)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ydpeh"]
 size = Vector2(16, 16)
@@ -76,7 +77,7 @@ size = Vector2(16, 16)
 size = Vector2(16, 16)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_s0i0e"]
-size = Vector2(17, 17)
+size = Vector2(16, 16)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_l80rh"]
 size = Vector2(16, 16)
@@ -90,1042 +91,1047 @@ size = Vector2(16, 16)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_d3jmc"]
 size = Vector2(16, 16)
 
-[node name="Main" type="Node2D" unique_id=922216915]
+[node name="Main" type="Node2D" unique_id=2065910048]
 script = ExtResource("1_qwulr")
 
-[node name="Sky" type="CanvasLayer" parent="." unique_id=1019058479]
+[node name="Sky" type="CanvasLayer" parent="." unique_id=475108899]
 layer = -10
 
-[node name="Background" type="ColorRect" parent="Sky" unique_id=363215420]
+[node name="Background" type="ColorRect" parent="Sky" unique_id=784448473]
 offset_right = 320.0
 offset_bottom = 180.0
 color = Color(0.360784, 0.580392, 0.988235, 1)
 
-[node name="Clouds" type="Node2D" parent="." unique_id=2108684897]
-z_index = -5
+[node name="ParallaxBg" type="ParallaxBackground" parent="." unique_id=688508490]
+layer = -5
 
-[node name="Cloud_0" type="Sprite2D" parent="Clouds" unique_id=1563383863]
+[node name="CloudsLayer" type="ParallaxLayer" parent="ParallaxBg" unique_id=759884900]
+motion_scale = Vector2(0.55, 0.688)
+
+[node name="Cloud_0" type="Sprite2D" parent="ParallaxBg/CloudsLayer" unique_id=1824654893]
 texture_filter = 2
 position = Vector2(0, 18)
 scale = Vector2(0.25, 0.25)
 texture = ExtResource("2_tx5ew")
 centered = false
 
-[node name="Cloud_120" type="Sprite2D" parent="Clouds" unique_id=1421138908]
+[node name="Cloud_120" type="Sprite2D" parent="ParallaxBg/CloudsLayer" unique_id=1826643080]
 texture_filter = 2
 position = Vector2(120, 30)
 scale = Vector2(0.25, 0.25)
 texture = ExtResource("2_tx5ew")
 centered = false
 
-[node name="Cloud_240" type="Sprite2D" parent="Clouds" unique_id=2119061956]
+[node name="Cloud_240" type="Sprite2D" parent="ParallaxBg/CloudsLayer" unique_id=2087540125]
 texture_filter = 2
 position = Vector2(240, 42)
 scale = Vector2(0.25, 0.25)
 texture = ExtResource("2_tx5ew")
 centered = false
 
-[node name="Cloud_360" type="Sprite2D" parent="Clouds" unique_id=1004149408]
+[node name="Cloud_360" type="Sprite2D" parent="ParallaxBg/CloudsLayer" unique_id=410804479]
 texture_filter = 2
 position = Vector2(360, 18)
 scale = Vector2(0.25, 0.25)
 texture = ExtResource("2_tx5ew")
 centered = false
 
-[node name="Cloud_480" type="Sprite2D" parent="Clouds" unique_id=1759455926]
+[node name="Cloud_480" type="Sprite2D" parent="ParallaxBg/CloudsLayer" unique_id=492962471]
 texture_filter = 2
 position = Vector2(480, 30)
 scale = Vector2(0.25, 0.25)
 texture = ExtResource("2_tx5ew")
 centered = false
 
-[node name="Cloud_600" type="Sprite2D" parent="Clouds" unique_id=1570533940]
+[node name="Cloud_600" type="Sprite2D" parent="ParallaxBg/CloudsLayer" unique_id=1105880990]
 texture_filter = 2
 position = Vector2(600, 42)
 scale = Vector2(0.25, 0.25)
 texture = ExtResource("2_tx5ew")
 centered = false
 
-[node name="Cloud_720" type="Sprite2D" parent="Clouds" unique_id=1615340823]
+[node name="Cloud_720" type="Sprite2D" parent="ParallaxBg/CloudsLayer" unique_id=89090623]
 texture_filter = 2
 position = Vector2(720, 18)
 scale = Vector2(0.25, 0.25)
 texture = ExtResource("2_tx5ew")
 centered = false
 
-[node name="Cloud_840" type="Sprite2D" parent="Clouds" unique_id=1983543594]
+[node name="Cloud_840" type="Sprite2D" parent="ParallaxBg/CloudsLayer" unique_id=1918353208]
 texture_filter = 2
 position = Vector2(840, 30)
 scale = Vector2(0.25, 0.25)
 texture = ExtResource("2_tx5ew")
 centered = false
 
-[node name="Cloud_960" type="Sprite2D" parent="Clouds" unique_id=1563381905]
+[node name="Cloud_960" type="Sprite2D" parent="ParallaxBg/CloudsLayer" unique_id=156680717]
 texture_filter = 2
 position = Vector2(960, 42)
 scale = Vector2(0.25, 0.25)
 texture = ExtResource("2_tx5ew")
 centered = false
 
-[node name="Cloud_1080" type="Sprite2D" parent="Clouds" unique_id=1225831686]
+[node name="Cloud_1080" type="Sprite2D" parent="ParallaxBg/CloudsLayer" unique_id=376689902]
 texture_filter = 2
 position = Vector2(1080, 18)
 scale = Vector2(0.25, 0.25)
 texture = ExtResource("2_tx5ew")
 centered = false
 
-[node name="Cloud_1200" type="Sprite2D" parent="Clouds" unique_id=869474026]
+[node name="Cloud_1200" type="Sprite2D" parent="ParallaxBg/CloudsLayer" unique_id=1861942010]
 texture_filter = 2
 position = Vector2(1200, 30)
 scale = Vector2(0.25, 0.25)
 texture = ExtResource("2_tx5ew")
 centered = false
 
-[node name="Cloud_1320" type="Sprite2D" parent="Clouds" unique_id=558516814]
+[node name="Cloud_1320" type="Sprite2D" parent="ParallaxBg/CloudsLayer" unique_id=1705535601]
 texture_filter = 2
 position = Vector2(1320, 42)
 scale = Vector2(0.25, 0.25)
 texture = ExtResource("2_tx5ew")
 centered = false
 
-[node name="Cloud_1440" type="Sprite2D" parent="Clouds" unique_id=557291410]
+[node name="Cloud_1440" type="Sprite2D" parent="ParallaxBg/CloudsLayer" unique_id=2137894801]
 texture_filter = 2
 position = Vector2(1440, 18)
 scale = Vector2(0.25, 0.25)
 texture = ExtResource("2_tx5ew")
 centered = false
 
-[node name="Cloud_1560" type="Sprite2D" parent="Clouds" unique_id=848322258]
+[node name="Cloud_1560" type="Sprite2D" parent="ParallaxBg/CloudsLayer" unique_id=880625578]
 texture_filter = 2
 position = Vector2(1560, 30)
 scale = Vector2(0.25, 0.25)
 texture = ExtResource("2_tx5ew")
 centered = false
 
-[node name="Cloud_1680" type="Sprite2D" parent="Clouds" unique_id=1455370613]
+[node name="Cloud_1680" type="Sprite2D" parent="ParallaxBg/CloudsLayer" unique_id=1673529968]
 texture_filter = 2
 position = Vector2(1680, 42)
 scale = Vector2(0.25, 0.25)
 texture = ExtResource("2_tx5ew")
 centered = false
 
-[node name="Cloud_1800" type="Sprite2D" parent="Clouds" unique_id=1337244083]
+[node name="Cloud_1800" type="Sprite2D" parent="ParallaxBg/CloudsLayer" unique_id=1564449400]
 texture_filter = 2
 position = Vector2(1800, 18)
 scale = Vector2(0.25, 0.25)
 texture = ExtResource("2_tx5ew")
 centered = false
 
-[node name="Cloud_1920" type="Sprite2D" parent="Clouds" unique_id=756693902]
+[node name="Cloud_1920" type="Sprite2D" parent="ParallaxBg/CloudsLayer" unique_id=252089577]
 texture_filter = 2
 position = Vector2(1920, 30)
 scale = Vector2(0.25, 0.25)
 texture = ExtResource("2_tx5ew")
 centered = false
 
-[node name="Cloud_2040" type="Sprite2D" parent="Clouds" unique_id=1258367273]
+[node name="Cloud_2040" type="Sprite2D" parent="ParallaxBg/CloudsLayer" unique_id=354784251]
 texture_filter = 2
 position = Vector2(2040, 42)
 scale = Vector2(0.25, 0.25)
 texture = ExtResource("2_tx5ew")
 centered = false
 
-[node name="Cloud_2160" type="Sprite2D" parent="Clouds" unique_id=933093142]
+[node name="Cloud_2160" type="Sprite2D" parent="ParallaxBg/CloudsLayer" unique_id=1837181896]
 texture_filter = 2
 position = Vector2(2160, 18)
 scale = Vector2(0.25, 0.25)
 texture = ExtResource("2_tx5ew")
 centered = false
 
-[node name="Cloud_2280" type="Sprite2D" parent="Clouds" unique_id=4866377]
+[node name="Cloud_2280" type="Sprite2D" parent="ParallaxBg/CloudsLayer" unique_id=1793893978]
 texture_filter = 2
 position = Vector2(2280, 30)
 scale = Vector2(0.25, 0.25)
 texture = ExtResource("2_tx5ew")
 centered = false
 
-[node name="Cloud_2400" type="Sprite2D" parent="Clouds" unique_id=350559804]
+[node name="Cloud_2400" type="Sprite2D" parent="ParallaxBg/CloudsLayer" unique_id=1569156898]
 texture_filter = 2
 position = Vector2(2400, 42)
 scale = Vector2(0.25, 0.25)
 texture = ExtResource("2_tx5ew")
 centered = false
 
-[node name="Cloud_2520" type="Sprite2D" parent="Clouds" unique_id=512211547]
+[node name="Cloud_2520" type="Sprite2D" parent="ParallaxBg/CloudsLayer" unique_id=802571298]
 texture_filter = 2
 position = Vector2(2520, 18)
 scale = Vector2(0.25, 0.25)
 texture = ExtResource("2_tx5ew")
 centered = false
 
-[node name="Cloud_2640" type="Sprite2D" parent="Clouds" unique_id=103335458]
+[node name="Cloud_2640" type="Sprite2D" parent="ParallaxBg/CloudsLayer" unique_id=778247040]
 texture_filter = 2
 position = Vector2(2640, 30)
 scale = Vector2(0.25, 0.25)
 texture = ExtResource("2_tx5ew")
 centered = false
 
-[node name="Cloud_2760" type="Sprite2D" parent="Clouds" unique_id=126214176]
+[node name="Cloud_2760" type="Sprite2D" parent="ParallaxBg/CloudsLayer" unique_id=2102185490]
 texture_filter = 2
 position = Vector2(2760, 42)
 scale = Vector2(0.25, 0.25)
 texture = ExtResource("2_tx5ew")
 centered = false
 
-[node name="Cloud_2880" type="Sprite2D" parent="Clouds" unique_id=37946393]
+[node name="Cloud_2880" type="Sprite2D" parent="ParallaxBg/CloudsLayer" unique_id=553439228]
 texture_filter = 2
 position = Vector2(2880, 18)
 scale = Vector2(0.25, 0.25)
 texture = ExtResource("2_tx5ew")
 centered = false
 
-[node name="Cloud_3000" type="Sprite2D" parent="Clouds" unique_id=752554088]
+[node name="Cloud_3000" type="Sprite2D" parent="ParallaxBg/CloudsLayer" unique_id=1291143730]
 texture_filter = 2
 position = Vector2(3000, 30)
 scale = Vector2(0.25, 0.25)
 texture = ExtResource("2_tx5ew")
 centered = false
 
-[node name="Cloud_3120" type="Sprite2D" parent="Clouds" unique_id=1327804931]
+[node name="Cloud_3120" type="Sprite2D" parent="ParallaxBg/CloudsLayer" unique_id=1033227129]
 texture_filter = 2
 position = Vector2(3120, 42)
 scale = Vector2(0.25, 0.25)
 texture = ExtResource("2_tx5ew")
 centered = false
 
-[node name="Cloud_3240" type="Sprite2D" parent="Clouds" unique_id=1835869568]
+[node name="Cloud_3240" type="Sprite2D" parent="ParallaxBg/CloudsLayer" unique_id=416266542]
 texture_filter = 2
 position = Vector2(3240, 18)
 scale = Vector2(0.25, 0.25)
 texture = ExtResource("2_tx5ew")
 centered = false
 
-[node name="Cloud_3360" type="Sprite2D" parent="Clouds" unique_id=1963512434]
+[node name="Cloud_3360" type="Sprite2D" parent="ParallaxBg/CloudsLayer" unique_id=2102987596]
 texture_filter = 2
 position = Vector2(3360, 30)
 scale = Vector2(0.25, 0.25)
 texture = ExtResource("2_tx5ew")
 centered = false
 
-[node name="Cloud_3480" type="Sprite2D" parent="Clouds" unique_id=1277067393]
+[node name="Cloud_3480" type="Sprite2D" parent="ParallaxBg/CloudsLayer" unique_id=1711674831]
 texture_filter = 2
 position = Vector2(3480, 42)
 scale = Vector2(0.25, 0.25)
 texture = ExtResource("2_tx5ew")
 centered = false
 
-[node name="Cloud_3600" type="Sprite2D" parent="Clouds" unique_id=1019939128]
+[node name="Cloud_3600" type="Sprite2D" parent="ParallaxBg/CloudsLayer" unique_id=2007413903]
 texture_filter = 2
 position = Vector2(3600, 18)
 scale = Vector2(0.25, 0.25)
 texture = ExtResource("2_tx5ew")
 centered = false
 
-[node name="Bushes" type="Node2D" parent="." unique_id=480707443]
+[node name="BushesLayer" type="ParallaxLayer" parent="ParallaxBg" unique_id=626479752]
 z_index = -4
+motion_scale = Vector2(0.55, 1)
 
-[node name="Bush_0" type="Sprite2D" parent="Bushes" unique_id=1163617641]
+[node name="Bush_0" type="Sprite2D" parent="ParallaxBg/BushesLayer" unique_id=1811040698]
 texture_filter = 2
-position = Vector2(0, 128)
+position = Vector2(0, 130)
 scale = Vector2(0.25, 0.25)
 texture = ExtResource("3_7xrna")
 centered = false
 
-[node name="Bush_150" type="Sprite2D" parent="Bushes" unique_id=534443033]
+[node name="Bush_150" type="Sprite2D" parent="ParallaxBg/BushesLayer" unique_id=1933300894]
 texture_filter = 2
-position = Vector2(149, 132)
+position = Vector2(150, 132)
 scale = Vector2(0.25, 0.25)
 texture = ExtResource("4_p2v8s")
 centered = false
 
-[node name="Bush_300" type="Sprite2D" parent="Bushes" unique_id=2063601135]
+[node name="Bush_300" type="Sprite2D" parent="ParallaxBg/BushesLayer" unique_id=839159312]
 texture_filter = 2
-position = Vector2(300, 128)
+position = Vector2(301, 133)
 scale = Vector2(0.25, 0.25)
 texture = ExtResource("4_p2v8s")
 centered = false
 
-[node name="Bush_450" type="Sprite2D" parent="Bushes" unique_id=2019301254]
+[node name="Bush_450" type="Sprite2D" parent="ParallaxBg/BushesLayer" unique_id=178831257]
 texture_filter = 2
-position = Vector2(450, 128)
+position = Vector2(456, 133)
 scale = Vector2(0.25, 0.25)
 texture = ExtResource("4_p2v8s")
 centered = false
 
-[node name="Bush_600" type="Sprite2D" parent="Bushes" unique_id=408273107]
+[node name="Bush_600" type="Sprite2D" parent="ParallaxBg/BushesLayer" unique_id=419562801]
 texture_filter = 2
-position = Vector2(600, 128)
+position = Vector2(594, 133)
 scale = Vector2(0.25, 0.25)
 texture = ExtResource("4_p2v8s")
 centered = false
 
-[node name="Bush_750" type="Sprite2D" parent="Bushes" unique_id=418043236]
+[node name="Bush_750" type="Sprite2D" parent="ParallaxBg/BushesLayer" unique_id=974975646]
 texture_filter = 2
 position = Vector2(750, 128)
 scale = Vector2(0.25, 0.25)
 texture = ExtResource("3_7xrna")
 centered = false
 
-[node name="Bush_900" type="Sprite2D" parent="Bushes" unique_id=1833744085]
+[node name="Bush_900" type="Sprite2D" parent="ParallaxBg/BushesLayer" unique_id=741639818]
 texture_filter = 2
-position = Vector2(900, 128)
+position = Vector2(900, 132)
 scale = Vector2(0.25, 0.25)
 texture = ExtResource("4_p2v8s")
 centered = false
 
-[node name="Bush_1050" type="Sprite2D" parent="Bushes" unique_id=2141423014]
+[node name="Bush_1050" type="Sprite2D" parent="ParallaxBg/BushesLayer" unique_id=1972576229]
 texture_filter = 2
-position = Vector2(1050, 131)
+position = Vector2(1050, 132)
 scale = Vector2(0.25, 0.25)
 texture = ExtResource("4_p2v8s")
 centered = false
 
-[node name="Bush_1200" type="Sprite2D" parent="Bushes" unique_id=1626506964]
+[node name="Bush_1200" type="Sprite2D" parent="ParallaxBg/BushesLayer" unique_id=1836387636]
 texture_filter = 2
-position = Vector2(1200, 132)
+position = Vector2(1200, 133)
 scale = Vector2(0.25, 0.25)
 texture = ExtResource("4_p2v8s")
 centered = false
 
-[node name="Bush_1350" type="Sprite2D" parent="Bushes" unique_id=1376648556]
+[node name="Bush_1350" type="Sprite2D" parent="ParallaxBg/BushesLayer" unique_id=899730005]
 texture_filter = 2
-position = Vector2(1345, 132)
+position = Vector2(1349, 132)
 scale = Vector2(0.25, 0.25)
 texture = ExtResource("4_p2v8s")
 centered = false
 
-[node name="Bush_1500" type="Sprite2D" parent="Bushes" unique_id=860821787]
+[node name="Bush_1500" type="Sprite2D" parent="ParallaxBg/BushesLayer" unique_id=2113557393]
 texture_filter = 2
 position = Vector2(1500, 128)
 scale = Vector2(0.25, 0.25)
 texture = ExtResource("3_7xrna")
 centered = false
 
-[node name="Bush_1650" type="Sprite2D" parent="Bushes" unique_id=1902569030]
+[node name="Bush_1650" type="Sprite2D" parent="ParallaxBg/BushesLayer" unique_id=1072386775]
 texture_filter = 2
-position = Vector2(1650, 128)
+position = Vector2(1650, 132)
 scale = Vector2(0.25, 0.25)
 texture = ExtResource("4_p2v8s")
 centered = false
 
-[node name="Bush_1800" type="Sprite2D" parent="Bushes" unique_id=590094617]
+[node name="Bush_1800" type="Sprite2D" parent="ParallaxBg/BushesLayer" unique_id=1827599539]
 texture_filter = 2
-position = Vector2(1799, 132)
+position = Vector2(1800, 132)
 scale = Vector2(0.25, 0.25)
 texture = ExtResource("4_p2v8s")
 centered = false
 
-[node name="Bush_1950" type="Sprite2D" parent="Bushes" unique_id=1821557687]
+[node name="Bush_1950" type="Sprite2D" parent="ParallaxBg/BushesLayer" unique_id=411982309]
 texture_filter = 2
-position = Vector2(1950, 132)
+position = Vector2(1950, 133)
 scale = Vector2(0.25, 0.25)
 texture = ExtResource("4_p2v8s")
 centered = false
 
-[node name="Bush_2100" type="Sprite2D" parent="Bushes" unique_id=1494158150]
+[node name="Bush_2100" type="Sprite2D" parent="ParallaxBg/BushesLayer" unique_id=1937600596]
 texture_filter = 2
-position = Vector2(2100, 128)
+position = Vector2(2100, 133)
 scale = Vector2(0.25, 0.25)
 texture = ExtResource("4_p2v8s")
 centered = false
 
-[node name="Bush_2250" type="Sprite2D" parent="Bushes" unique_id=536362583]
+[node name="Bush_2250" type="Sprite2D" parent="ParallaxBg/BushesLayer" unique_id=1073841447]
 texture_filter = 2
 position = Vector2(2250, 128)
 scale = Vector2(0.25, 0.25)
 texture = ExtResource("3_7xrna")
 centered = false
 
-[node name="Bush_2400" type="Sprite2D" parent="Bushes" unique_id=12869236]
+[node name="Bush_2400" type="Sprite2D" parent="ParallaxBg/BushesLayer" unique_id=729519466]
 texture_filter = 2
-position = Vector2(2400, 132)
+position = Vector2(2402, 132)
 scale = Vector2(0.25, 0.25)
 texture = ExtResource("4_p2v8s")
 centered = false
 
-[node name="Bush_2550" type="Sprite2D" parent="Bushes" unique_id=256916619]
+[node name="Bush_2550" type="Sprite2D" parent="ParallaxBg/BushesLayer" unique_id=92953479]
 texture_filter = 2
 position = Vector2(2550, 132)
 scale = Vector2(0.25, 0.25)
 texture = ExtResource("4_p2v8s")
 centered = false
 
-[node name="Bush_2700" type="Sprite2D" parent="Bushes" unique_id=256808878]
+[node name="Bush_2700" type="Sprite2D" parent="ParallaxBg/BushesLayer" unique_id=215209380]
 texture_filter = 2
-position = Vector2(2699, 132)
+position = Vector2(2700, 132)
 scale = Vector2(0.25, 0.25)
 texture = ExtResource("4_p2v8s")
 centered = false
 
-[node name="Bush_2850" type="Sprite2D" parent="Bushes" unique_id=1190804359]
+[node name="Bush_2850" type="Sprite2D" parent="ParallaxBg/BushesLayer" unique_id=2024202291]
 texture_filter = 2
 position = Vector2(2850, 128)
 scale = Vector2(0.25, 0.25)
 texture = ExtResource("4_p2v8s")
 centered = false
 
-[node name="Bush_3000" type="Sprite2D" parent="Bushes" unique_id=1118733149]
+[node name="Bush_3000" type="Sprite2D" parent="ParallaxBg/BushesLayer" unique_id=1713376786]
 texture_filter = 2
 position = Vector2(3000, 128)
 scale = Vector2(0.25, 0.25)
 texture = ExtResource("3_7xrna")
 centered = false
 
-[node name="Bush_3150" type="Sprite2D" parent="Bushes" unique_id=1884211599]
+[node name="Bush_3150" type="Sprite2D" parent="ParallaxBg/BushesLayer" unique_id=494494011]
 texture_filter = 2
-position = Vector2(3150, 128)
+position = Vector2(3125, 133)
 scale = Vector2(0.25, 0.25)
 texture = ExtResource("4_p2v8s")
 centered = false
 
-[node name="Bush_3300" type="Sprite2D" parent="Bushes" unique_id=305668005]
+[node name="Bush_3300" type="Sprite2D" parent="ParallaxBg/BushesLayer" unique_id=1794037097]
 texture_filter = 2
 position = Vector2(3300, 128)
 scale = Vector2(0.25, 0.25)
 texture = ExtResource("4_p2v8s")
 centered = false
 
-[node name="Bush_3450" type="Sprite2D" parent="Bushes" unique_id=1898422231]
+[node name="Bush_3450" type="Sprite2D" parent="ParallaxBg/BushesLayer" unique_id=1539863711]
 texture_filter = 2
 position = Vector2(3450, 128)
 scale = Vector2(0.25, 0.25)
 texture = ExtResource("4_p2v8s")
 centered = false
 
-[node name="Bush_3600" type="Sprite2D" parent="Bushes" unique_id=895217245]
+[node name="Bush_3600" type="Sprite2D" parent="ParallaxBg/BushesLayer" unique_id=1821088607]
 texture_filter = 2
 position = Vector2(3600, 128)
 scale = Vector2(0.25, 0.25)
 texture = ExtResource("4_p2v8s")
 centered = false
 
-[node name="World" type="Node2D" parent="." unique_id=850979747]
+[node name="World" type="Node2D" parent="." unique_id=276906451]
 
-[node name="Ground_0_68" type="StaticBody2D" parent="World" unique_id=466299202]
+[node name="Ground_0_68" type="StaticBody2D" parent="World" unique_id=1038374883]
 collision_mask = 0
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="World/Ground_0_68" unique_id=1863790072]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="World/Ground_0_68" unique_id=2073142802]
 position = Vector2(552, 176)
 shape = SubResource("RectangleShape2D_hkktc")
 
-[node name="Land" type="Sprite2D" parent="World/Ground_0_68" unique_id=1855382312]
+[node name="Land" type="Sprite2D" parent="World/Ground_0_68" unique_id=649033038]
 texture_filter = 2
 position = Vector2(0, 160)
 scale = Vector2(1.078125, 0.117647)
 texture = ExtResource("18_land")
 centered = false
 
-[node name="Ground_71_85" type="StaticBody2D" parent="World" unique_id=421862220]
+[node name="Ground_71_85" type="StaticBody2D" parent="World" unique_id=789983355]
 collision_mask = 0
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="World/Ground_71_85" unique_id=477050089]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="World/Ground_71_85" unique_id=600142192]
 position = Vector2(1256, 176)
 shape = SubResource("RectangleShape2D_vftiq")
 
-[node name="Land" type="Sprite2D" parent="World/Ground_71_85" unique_id=33870397]
+[node name="Land" type="Sprite2D" parent="World/Ground_71_85" unique_id=196683013]
 texture_filter = 2
 position = Vector2(1136, 160)
 scale = Vector2(0.234375, 0.117647)
 texture = ExtResource("18_land")
 centered = false
 
-[node name="Ground_88_219" type="StaticBody2D" parent="World" unique_id=1291058663]
+[node name="Ground_88_219" type="StaticBody2D" parent="World" unique_id=319524579]
 collision_mask = 0
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="World/Ground_88_219" unique_id=310949082]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="World/Ground_88_219" unique_id=1862347320]
 position = Vector2(2464, 176)
 shape = SubResource("RectangleShape2D_y5cgf")
 
-[node name="Land" type="Sprite2D" parent="World/Ground_88_219" unique_id=736630622]
+[node name="Land" type="Sprite2D" parent="World/Ground_88_219" unique_id=2082321650]
 texture_filter = 2
 position = Vector2(1408, 160)
 scale = Vector2(2.0625, 0.117647)
 texture = ExtResource("18_land")
 centered = false
 
-[node name="Mystery_16" parent="World" unique_id=894742473 instance=ExtResource("6_f16n8")]
+[node name="Mystery_16" parent="World" unique_id=1084150797 instance=ExtResource("6_f16n8")]
 position = Vector2(264, 120)
 
-[node name="mystery_19_7" parent="World" unique_id=1033081324 instance=ExtResource("6_f16n8")]
+[node name="mystery_19_7" parent="World" unique_id=1703991503 instance=ExtResource("6_f16n8")]
 position = Vector2(312, 120)
 
-[node name="brick_20_7" parent="World" unique_id=997518385 instance=ExtResource("7_542c7")]
+[node name="brick_20_7" parent="World" unique_id=1910458684 instance=ExtResource("7_542c7")]
 position = Vector2(328, 120)
 
-[node name="brick_21_7" parent="World" unique_id=2033366250 instance=ExtResource("7_542c7")]
+[node name="brick_21_7" parent="World" unique_id=1454912236 instance=ExtResource("7_542c7")]
 position = Vector2(344, 120)
 
-[node name="mystery_22_7" parent="World" unique_id=141157066 instance=ExtResource("6_f16n8")]
+[node name="mystery_22_7" parent="World" unique_id=1885315593 instance=ExtResource("6_f16n8")]
 position = Vector2(360, 120)
 
-[node name="brick_23_7" parent="World" unique_id=1473399046 instance=ExtResource("7_542c7")]
+[node name="brick_23_7" parent="World" unique_id=141933778 instance=ExtResource("7_542c7")]
 position = Vector2(376, 120)
 
-[node name="brick_24_7" parent="World" unique_id=1742596891 instance=ExtResource("7_542c7")]
+[node name="brick_24_7" parent="World" unique_id=232861644 instance=ExtResource("7_542c7")]
 position = Vector2(392, 120)
 
-[node name="Brick_20_3" parent="World" unique_id=1937942792 instance=ExtResource("7_542c7")]
+[node name="Brick_20_3" parent="World" unique_id=1464929517 instance=ExtResource("7_542c7")]
 position = Vector2(328, 56)
 
-[node name="Brick_21_3" parent="World" unique_id=370363861 instance=ExtResource("7_542c7")]
+[node name="Brick_21_3" parent="World" unique_id=1109088558 instance=ExtResource("7_542c7")]
 position = Vector2(344, 56)
 
-[node name="Brick_22_3" parent="World" unique_id=754215687 instance=ExtResource("7_542c7")]
+[node name="Brick_22_3" parent="World" unique_id=1308970343 instance=ExtResource("7_542c7")]
 position = Vector2(360, 56)
 
-[node name="Brick_23_3" parent="World" unique_id=1151740402 instance=ExtResource("7_542c7")]
+[node name="Brick_23_3" parent="World" unique_id=744190580 instance=ExtResource("7_542c7")]
 position = Vector2(376, 56)
 
-[node name="Brick_24_3" parent="World" unique_id=440208452 instance=ExtResource("7_542c7")]
+[node name="Brick_24_3" parent="World" unique_id=134607533 instance=ExtResource("7_542c7")]
 position = Vector2(392, 56)
 
-[node name="brick_78_7" parent="World" unique_id=1903296874 instance=ExtResource("7_542c7")]
+[node name="brick_78_7" parent="World" unique_id=333756007 instance=ExtResource("7_542c7")]
 position = Vector2(1256, 120)
 
-[node name="mystery_79_7" parent="World" unique_id=1550586924 instance=ExtResource("6_f16n8")]
+[node name="mystery_79_7" parent="World" unique_id=859213215 instance=ExtResource("6_f16n8")]
 position = Vector2(1272, 120)
 
-[node name="brick_80_7" parent="World" unique_id=287901900 instance=ExtResource("7_542c7")]
+[node name="brick_80_7" parent="World" unique_id=387905989 instance=ExtResource("7_542c7")]
 position = Vector2(1288, 120)
 
-[node name="brick_81_7" parent="World" unique_id=1920800316 instance=ExtResource("7_542c7")]
+[node name="brick_81_7" parent="World" unique_id=869468180 instance=ExtResource("7_542c7")]
 position = Vector2(1304, 120)
 
-[node name="Brick_79_3" parent="World" unique_id=2105176755 instance=ExtResource("7_542c7")]
+[node name="Brick_79_3" parent="World" unique_id=193128908 instance=ExtResource("7_542c7")]
 position = Vector2(1272, 56)
 
-[node name="Brick_80_3" parent="World" unique_id=1685573291 instance=ExtResource("7_542c7")]
+[node name="Brick_80_3" parent="World" unique_id=942173438 instance=ExtResource("7_542c7")]
 position = Vector2(1288, 56)
 
-[node name="Brick_81_3" parent="World" unique_id=560634025 instance=ExtResource("7_542c7")]
+[node name="Brick_81_3" parent="World" unique_id=168408596 instance=ExtResource("7_542c7")]
 position = Vector2(1304, 56)
 
-[node name="Brick_82_3" parent="World" unique_id=875556588 instance=ExtResource("7_542c7")]
+[node name="Brick_82_3" parent="World" unique_id=778844010 instance=ExtResource("7_542c7")]
 position = Vector2(1320, 56)
 
-[node name="Pipe_28" type="StaticBody2D" parent="World" unique_id=1221049059]
+[node name="Pipe_28" type="StaticBody2D" parent="World" unique_id=343774428]
 collision_mask = 0
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="World/Pipe_28" unique_id=818361484]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="World/Pipe_28" unique_id=927622310]
 position = Vector2(464, 148)
 shape = SubResource("RectangleShape2D_wiqfe")
 
-[node name="Top" type="Sprite2D" parent="World/Pipe_28" unique_id=1844475167]
+[node name="Top" type="Sprite2D" parent="World/Pipe_28" unique_id=1630566231]
 texture_filter = 2
-position = Vector2(449, 132)
+position = Vector2(448, 132)
 scale = Vector2(0.25, 0.25)
 texture = ExtResource("8_jsrsl")
 centered = false
 
-[node name="Body_9" type="Sprite2D" parent="World/Pipe_28" unique_id=359870339]
+[node name="Body_9" type="Sprite2D" parent="World/Pipe_28" unique_id=1631228555]
 texture_filter = 2
 position = Vector2(448, 144)
 scale = Vector2(0.25, 0.25)
 texture = ExtResource("9_uxxx6")
 centered = false
 
-[node name="Pipe_38" type="StaticBody2D" parent="World" unique_id=2000757551]
+[node name="Pipe_38" type="StaticBody2D" parent="World" unique_id=1305566009]
 collision_mask = 0
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="World/Pipe_38" unique_id=1219139379]
-position = Vector2(624, 140)
+[node name="CollisionShape2D" type="CollisionShape2D" parent="World/Pipe_38" unique_id=1172720410]
+position = Vector2(624, 139.5)
 shape = SubResource("RectangleShape2D_i0rq8")
 
-[node name="Top" type="Sprite2D" parent="World/Pipe_38" unique_id=1276936594]
+[node name="Top" type="Sprite2D" parent="World/Pipe_38" unique_id=2108977371]
 texture_filter = 2
 position = Vector2(608, 116)
 scale = Vector2(0.25, 0.25)
 texture = ExtResource("8_jsrsl")
 centered = false
 
-[node name="Body_8" type="Sprite2D" parent="World/Pipe_38" unique_id=142496934]
+[node name="Body_8" type="Sprite2D" parent="World/Pipe_38" unique_id=125480474]
 texture_filter = 2
 position = Vector2(608, 128)
 scale = Vector2(0.25, 0.25)
 texture = ExtResource("9_uxxx6")
 centered = false
 
-[node name="Body_9" type="Sprite2D" parent="World/Pipe_38" unique_id=1548298913]
+[node name="Body_9" type="Sprite2D" parent="World/Pipe_38" unique_id=1052834023]
 texture_filter = 2
 position = Vector2(608, 144)
 scale = Vector2(0.25, 0.25)
 texture = ExtResource("9_uxxx6")
 centered = false
 
-[node name="Pipe_46" type="StaticBody2D" parent="World" unique_id=1415707811]
+[node name="Pipe_46" type="StaticBody2D" parent="World" unique_id=753864123]
 collision_mask = 0
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="World/Pipe_46" unique_id=228164050]
-position = Vector2(752, 132)
+[node name="CollisionShape2D" type="CollisionShape2D" parent="World/Pipe_46" unique_id=1439881686]
+position = Vector2(752, 131.5)
 shape = SubResource("RectangleShape2D_sd100")
 
-[node name="Top" type="Sprite2D" parent="World/Pipe_46" unique_id=1480933722]
+[node name="Top" type="Sprite2D" parent="World/Pipe_46" unique_id=711744245]
 texture_filter = 2
 position = Vector2(736, 100)
 scale = Vector2(0.25, 0.25)
 texture = ExtResource("8_jsrsl")
 centered = false
 
-[node name="Body_7" type="Sprite2D" parent="World/Pipe_46" unique_id=1257937924]
+[node name="Body_7" type="Sprite2D" parent="World/Pipe_46" unique_id=1927716941]
 texture_filter = 2
 position = Vector2(736, 112)
 scale = Vector2(0.25, 0.25)
 texture = ExtResource("9_uxxx6")
 centered = false
 
-[node name="Body_8" type="Sprite2D" parent="World/Pipe_46" unique_id=2027999868]
+[node name="Body_8" type="Sprite2D" parent="World/Pipe_46" unique_id=1738450104]
 texture_filter = 2
 position = Vector2(736, 128)
 scale = Vector2(0.25, 0.25)
 texture = ExtResource("9_uxxx6")
 centered = false
 
-[node name="Body_9" type="Sprite2D" parent="World/Pipe_46" unique_id=731297220]
+[node name="Body_9" type="Sprite2D" parent="World/Pipe_46" unique_id=566951383]
 texture_filter = 2
 position = Vector2(736, 144)
 scale = Vector2(0.25, 0.25)
 texture = ExtResource("9_uxxx6")
 centered = false
 
-[node name="Pipe_57" type="StaticBody2D" parent="World" unique_id=1877344487]
+[node name="Pipe_57" type="StaticBody2D" parent="World" unique_id=490709748]
 collision_mask = 0
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="World/Pipe_57" unique_id=1932718501]
-position = Vector2(928, 131.5)
+[node name="CollisionShape2D" type="CollisionShape2D" parent="World/Pipe_57" unique_id=1056662219]
+position = Vector2(928, 131)
 shape = SubResource("RectangleShape2D_11yyf")
 
-[node name="Top" type="Sprite2D" parent="World/Pipe_57" unique_id=811221700]
+[node name="Top" type="Sprite2D" parent="World/Pipe_57" unique_id=1347953221]
 texture_filter = 2
-position = Vector2(912, 100)
+position = Vector2(912, 99)
 scale = Vector2(0.25, 0.25)
 texture = ExtResource("8_jsrsl")
 centered = false
 
-[node name="Body_7" type="Sprite2D" parent="World/Pipe_57" unique_id=1452157907]
+[node name="Body_7" type="Sprite2D" parent="World/Pipe_57" unique_id=1348766946]
 texture_filter = 2
 position = Vector2(912, 112)
 scale = Vector2(0.25, 0.25)
 texture = ExtResource("9_uxxx6")
 centered = false
 
-[node name="Body_8" type="Sprite2D" parent="World/Pipe_57" unique_id=73724298]
+[node name="Body_8" type="Sprite2D" parent="World/Pipe_57" unique_id=1600734478]
 texture_filter = 2
 position = Vector2(912, 128)
 scale = Vector2(0.25, 0.25)
 texture = ExtResource("9_uxxx6")
 centered = false
 
-[node name="Body_9" type="Sprite2D" parent="World/Pipe_57" unique_id=318718650]
+[node name="Body_9" type="Sprite2D" parent="World/Pipe_57" unique_id=479370798]
 texture_filter = 2
 position = Vector2(912, 144)
 scale = Vector2(0.25, 0.25)
 texture = ExtResource("9_uxxx6")
 centered = false
 
-[node name="Pipe_100" type="StaticBody2D" parent="World" unique_id=880044477]
+[node name="Pipe_100" type="StaticBody2D" parent="World" unique_id=245302878]
 collision_mask = 0
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="World/Pipe_100" unique_id=2076723088]
-position = Vector2(1616, 139)
+[node name="CollisionShape2D" type="CollisionShape2D" parent="World/Pipe_100" unique_id=1494178626]
+position = Vector2(1616, 139.5)
 shape = SubResource("RectangleShape2D_3kkpj")
 
-[node name="Top" type="Sprite2D" parent="World/Pipe_100" unique_id=1943607723]
+[node name="Top" type="Sprite2D" parent="World/Pipe_100" unique_id=994229158]
 texture_filter = 2
-position = Vector2(1600, 115)
+position = Vector2(1600, 116)
 scale = Vector2(0.25, 0.25)
 texture = ExtResource("8_jsrsl")
 centered = false
 
-[node name="Body_8" type="Sprite2D" parent="World/Pipe_100" unique_id=1001956589]
+[node name="Body_8" type="Sprite2D" parent="World/Pipe_100" unique_id=187100583]
 texture_filter = 2
 position = Vector2(1600, 128)
 scale = Vector2(0.25, 0.25)
 texture = ExtResource("9_uxxx6")
 centered = false
 
-[node name="Body_9" type="Sprite2D" parent="World/Pipe_100" unique_id=707653946]
+[node name="Body_9" type="Sprite2D" parent="World/Pipe_100" unique_id=1417358352]
 texture_filter = 2
 position = Vector2(1600, 144)
 scale = Vector2(0.25, 0.25)
 texture = ExtResource("9_uxxx6")
 centered = false
 
-[node name="Pipe_130" type="StaticBody2D" parent="World" unique_id=1615345124]
+[node name="Pipe_130" type="StaticBody2D" parent="World" unique_id=1462701424]
 collision_mask = 0
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="World/Pipe_130" unique_id=1066396804]
-position = Vector2(2096, 148)
+[node name="CollisionShape2D" type="CollisionShape2D" parent="World/Pipe_130" unique_id=915189436]
+position = Vector2(2096, 147.5)
 shape = SubResource("RectangleShape2D_0pwp6")
 
-[node name="Top" type="Sprite2D" parent="World/Pipe_130" unique_id=732459319]
+[node name="Top" type="Sprite2D" parent="World/Pipe_130" unique_id=1754654707]
 texture_filter = 2
-position = Vector2(2081, 132)
+position = Vector2(2080, 132)
 scale = Vector2(0.25, 0.25)
 texture = ExtResource("8_jsrsl")
 centered = false
 
-[node name="Body_9" type="Sprite2D" parent="World/Pipe_130" unique_id=1794066256]
+[node name="Body_9" type="Sprite2D" parent="World/Pipe_130" unique_id=1105962523]
 texture_filter = 2
 position = Vector2(2080, 144)
 scale = Vector2(0.25, 0.25)
 texture = ExtResource("9_uxxx6")
 centered = false
 
-[node name="Coin_0" parent="World" unique_id=1188607109 instance=ExtResource("10_7wa0s")]
+[node name="Coin_0" parent="World" unique_id=1521219642 instance=ExtResource("10_7wa0s")]
 position = Vector2(200, 136)
 
-[node name="Coin_1" parent="World" unique_id=997425118 instance=ExtResource("10_7wa0s")]
+[node name="Coin_1" parent="World" unique_id=1564799628 instance=ExtResource("10_7wa0s")]
 position = Vector2(216, 136)
 
-[node name="Coin_2" parent="World" unique_id=1040991927 instance=ExtResource("10_7wa0s")]
+[node name="Coin_2" parent="World" unique_id=2050369235 instance=ExtResource("10_7wa0s")]
 position = Vector2(488, 104)
 
-[node name="Coin_3" parent="World" unique_id=1075864581 instance=ExtResource("10_7wa0s")]
+[node name="Coin_3" parent="World" unique_id=1358784219 instance=ExtResource("10_7wa0s")]
 position = Vector2(504, 104)
 
-[node name="Coin_4" parent="World" unique_id=170781849 instance=ExtResource("10_7wa0s")]
+[node name="Coin_4" parent="World" unique_id=1910203037 instance=ExtResource("10_7wa0s")]
 position = Vector2(520, 104)
 
-[node name="Coin_5" parent="World" unique_id=1598794106 instance=ExtResource("10_7wa0s")]
+[node name="Coin_5" parent="World" unique_id=506982687 instance=ExtResource("10_7wa0s")]
 position = Vector2(808, 88)
 
-[node name="Coin_6" parent="World" unique_id=265036225 instance=ExtResource("10_7wa0s")]
+[node name="Coin_6" parent="World" unique_id=266839844 instance=ExtResource("10_7wa0s")]
 position = Vector2(824, 88)
 
-[node name="Coin_7" parent="World" unique_id=1775784670 instance=ExtResource("10_7wa0s")]
+[node name="Coin_7" parent="World" unique_id=1912327244 instance=ExtResource("10_7wa0s")]
 position = Vector2(1112, 104)
 
-[node name="Coin_8" parent="World" unique_id=972594763 instance=ExtResource("10_7wa0s")]
+[node name="Coin_8" parent="World" unique_id=1954483654 instance=ExtResource("10_7wa0s")]
 position = Vector2(1128, 104)
 
-[node name="Coin_9" parent="World" unique_id=2122563341 instance=ExtResource("10_7wa0s")]
+[node name="Coin_9" parent="World" unique_id=1711783974 instance=ExtResource("10_7wa0s")]
 position = Vector2(1384, 104)
 
-[node name="Coin_10" parent="World" unique_id=373602770 instance=ExtResource("10_7wa0s")]
+[node name="Coin_10" parent="World" unique_id=1054952410 instance=ExtResource("10_7wa0s")]
 position = Vector2(1400, 104)
 
-[node name="Coin_11" parent="World" unique_id=165319788 instance=ExtResource("10_7wa0s")]
+[node name="Coin_11" parent="World" unique_id=207567623 instance=ExtResource("10_7wa0s")]
 position = Vector2(1528, 88)
 
-[node name="Coin_12" parent="World" unique_id=2060252018 instance=ExtResource("10_7wa0s")]
+[node name="Coin_12" parent="World" unique_id=701790806 instance=ExtResource("10_7wa0s")]
 position = Vector2(1544, 88)
 
-[node name="Coin_13" parent="World" unique_id=1780337470 instance=ExtResource("10_7wa0s")]
+[node name="Coin_13" parent="World" unique_id=1286542206 instance=ExtResource("10_7wa0s")]
 position = Vector2(1560, 88)
 
-[node name="Coin_14" parent="World" unique_id=989568431 instance=ExtResource("10_7wa0s")]
+[node name="Coin_14" parent="World" unique_id=129690955 instance=ExtResource("10_7wa0s")]
 position = Vector2(1928, 104)
 
-[node name="Coin_15" parent="World" unique_id=1021425938 instance=ExtResource("10_7wa0s")]
+[node name="Coin_15" parent="World" unique_id=169558258 instance=ExtResource("10_7wa0s")]
 position = Vector2(1944, 104)
 
-[node name="Coin_16" parent="World" unique_id=1039976500 instance=ExtResource("10_7wa0s")]
+[node name="Coin_16" parent="World" unique_id=804426599 instance=ExtResource("10_7wa0s")]
 position = Vector2(1960, 104)
 
-[node name="Coin_17" parent="World" unique_id=571202436 instance=ExtResource("10_7wa0s")]
+[node name="Coin_17" parent="World" unique_id=1062195958 instance=ExtResource("10_7wa0s")]
 position = Vector2(2248, 120)
 
-[node name="Coin_18" parent="World" unique_id=1205217434 instance=ExtResource("10_7wa0s")]
+[node name="Coin_18" parent="World" unique_id=1798817448 instance=ExtResource("10_7wa0s")]
 position = Vector2(2264, 120)
 
-[node name="Coin_19" parent="World" unique_id=553624776 instance=ExtResource("10_7wa0s")]
+[node name="Coin_19" parent="World" unique_id=1507808745 instance=ExtResource("10_7wa0s")]
 position = Vector2(2280, 120)
 
-[node name="Coin_20" parent="World" unique_id=1282044398 instance=ExtResource("10_7wa0s")]
+[node name="Coin_20" parent="World" unique_id=1063561052 instance=ExtResource("10_7wa0s")]
 position = Vector2(2408, 88)
 
-[node name="Coin_21" parent="World" unique_id=614313559 instance=ExtResource("10_7wa0s")]
+[node name="Coin_21" parent="World" unique_id=1875149384 instance=ExtResource("10_7wa0s")]
 position = Vector2(2424, 88)
 
-[node name="Goomba_0" parent="World" unique_id=2113127731 instance=ExtResource("11_bwbmq")]
+[node name="Goomba_0" parent="World" unique_id=1694324486 instance=ExtResource("11_bwbmq")]
 position = Vector2(376, 160)
 
-[node name="Goomba_1" parent="World" unique_id=750933251 instance=ExtResource("11_bwbmq")]
+[node name="Goomba_1" parent="World" unique_id=1678165276 instance=ExtResource("11_bwbmq")]
 position = Vector2(536, 160)
 
-[node name="Goomba_2" parent="World" unique_id=800981694 instance=ExtResource("11_bwbmq")]
+[node name="Goomba_2" parent="World" unique_id=737076499 instance=ExtResource("11_bwbmq")]
 position = Vector2(664, 160)
 
-[node name="Goomba_3" parent="World" unique_id=266948876 instance=ExtResource("11_bwbmq")]
+[node name="Goomba_3" parent="World" unique_id=21895303 instance=ExtResource("11_bwbmq")]
 position = Vector2(840, 160)
 
-[node name="Goomba_4" parent="World" unique_id=1119341071 instance=ExtResource("11_bwbmq")]
+[node name="Goomba_4" parent="World" unique_id=629595296 instance=ExtResource("11_bwbmq")]
 position = Vector2(1032, 160)
 
-[node name="Goomba_5" parent="World" unique_id=1520966606 instance=ExtResource("11_bwbmq")]
+[node name="Goomba_5" parent="World" unique_id=297077638 instance=ExtResource("11_bwbmq")]
 position = Vector2(1208, 160)
 
-[node name="Goomba_6" parent="World" unique_id=845423142 instance=ExtResource("11_bwbmq")]
+[node name="Goomba_6" parent="World" unique_id=1703539753 instance=ExtResource("11_bwbmq")]
 position = Vector2(1544, 160)
 
-[node name="Goomba_7" parent="World" unique_id=274379970 instance=ExtResource("11_bwbmq")]
+[node name="Goomba_7" parent="World" unique_id=1157839328 instance=ExtResource("11_bwbmq")]
 position = Vector2(1944, 160)
 
-[node name="Goomba_8" parent="World" unique_id=1024196628 instance=ExtResource("11_bwbmq")]
+[node name="Goomba_8" parent="World" unique_id=757471710 instance=ExtResource("11_bwbmq")]
 position = Vector2(2168, 160)
 
-[node name="Goomba_9" parent="World" unique_id=778925879 instance=ExtResource("11_bwbmq")]
+[node name="Goomba_9" parent="World" unique_id=243921887 instance=ExtResource("11_bwbmq")]
 position = Vector2(2408, 160)
 
-[node name="Goomba_10" parent="World" unique_id=925462473 instance=ExtResource("11_bwbmq")]
+[node name="Goomba_10" parent="World" unique_id=1951034794 instance=ExtResource("11_bwbmq")]
 position = Vector2(2568, 160)
 
-[node name="Goomba_11" parent="World" unique_id=662529499 instance=ExtResource("11_bwbmq")]
+[node name="Goomba_11" parent="World" unique_id=900233204 instance=ExtResource("11_bwbmq")]
 position = Vector2(2696, 160)
 
-[node name="Koopa_0" parent="World" unique_id=1577741915 instance=ExtResource("12_6fsda")]
+[node name="Koopa_0" parent="World" unique_id=1930213764 instance=ExtResource("12_6fsda")]
 position = Vector2(1768, 163)
 
-[node name="Koopa_1" parent="World" unique_id=1032841363 instance=ExtResource("12_6fsda")]
-position = Vector2(2328, 160)
+[node name="Koopa_1" parent="World" unique_id=749508347 instance=ExtResource("12_6fsda")]
+position = Vector2(2328, 163)
 
-[node name="Step_0_9" type="StaticBody2D" parent="World" unique_id=1831325814]
+[node name="Step_0_9" type="StaticBody2D" parent="World" unique_id=1411123438]
 position = Vector2(2824, 152)
 collision_mask = 0
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="World/Step_0_9" unique_id=1618840045]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="World/Step_0_9" unique_id=1196817781]
+position = Vector2(0, 0.5)
 shape = SubResource("RectangleShape2D_k6tuj")
 
-[node name="Sprite2D" type="Sprite2D" parent="World/Step_0_9" unique_id=935964786]
+[node name="Sprite2D" type="Sprite2D" parent="World/Step_0_9" unique_id=799822141]
 texture_filter = 2
 position = Vector2(-8, -9)
-scale = Vector2(0.25, 0.32812482)
+scale = Vector2(0.25, 0.32812518)
 texture = ExtResource("5_ic4mk")
 centered = false
 
-[node name="Step_1_8" type="StaticBody2D" parent="World" unique_id=251960734]
+[node name="Step_1_8" type="StaticBody2D" parent="World" unique_id=1605301478]
 position = Vector2(2840, 136)
 collision_mask = 0
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="World/Step_1_8" unique_id=1080471680]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="World/Step_1_8" unique_id=1974840121]
+position = Vector2(0, 1)
 shape = SubResource("RectangleShape2D_vkgvm")
 
-[node name="Sprite2D" type="Sprite2D" parent="World/Step_1_8" unique_id=199795972]
-texture_filter = 2
-position = Vector2(-8, -7.9999948)
-scale = Vector2(0.25, 0.34374988)
-texture = ExtResource("5_ic4mk")
-centered = false
-
-[node name="Step_1_9" type="StaticBody2D" parent="World" unique_id=822227671]
-position = Vector2(2840, 152)
-collision_mask = 0
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="World/Step_1_9" unique_id=1682064148]
-shape = SubResource("RectangleShape2D_y2ehx")
-
-[node name="Sprite2D" type="Sprite2D" parent="World/Step_1_9" unique_id=1323620429]
-texture_filter = 2
-position = Vector2(-8, -10.000008)
-scale = Vector2(0.25, 0.34375012)
-texture = ExtResource("5_ic4mk")
-centered = false
-
-[node name="Step_2_7" type="StaticBody2D" parent="World" unique_id=1958875632]
-position = Vector2(2856, 120)
-collision_mask = 0
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="World/Step_2_7" unique_id=500340685]
-position = Vector2(0, 3.5)
-shape = SubResource("RectangleShape2D_qdvhw")
-
-[node name="Sprite2D" type="Sprite2D" parent="World/Step_2_7" unique_id=35035022]
-texture_filter = 2
-position = Vector2(-8, -2)
-scale = Vector2(0.25, 0.25)
-texture = ExtResource("5_ic4mk")
-centered = false
-
-[node name="Step_2_8" type="StaticBody2D" parent="World" unique_id=71277594]
-position = Vector2(2856, 136)
-collision_mask = 0
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="World/Step_2_8" unique_id=619289543]
-shape = SubResource("RectangleShape2D_ligu8")
-
-[node name="Sprite2D" type="Sprite2D" parent="World/Step_2_8" unique_id=1938509710]
-texture_filter = 2
-position = Vector2(-8, -8)
-scale = Vector2(0.25, 0.32812506)
-texture = ExtResource("5_ic4mk")
-centered = false
-
-[node name="Step_2_9" type="StaticBody2D" parent="World" unique_id=34475849]
-position = Vector2(2856, 152)
-collision_mask = 0
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="World/Step_2_9" unique_id=1154449645]
-shape = SubResource("RectangleShape2D_6lhwx")
-
-[node name="Sprite2D" type="Sprite2D" parent="World/Step_2_9" unique_id=2018976358]
-texture_filter = 2
-position = Vector2(-8, -10)
-scale = Vector2(0.25, 0.34375018)
-texture = ExtResource("5_ic4mk")
-centered = false
-
-[node name="Step_3_6" type="StaticBody2D" parent="World" unique_id=1642755532]
-position = Vector2(2872, 104)
-collision_mask = 0
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="World/Step_3_6" unique_id=2088441584]
-position = Vector2(0, 8.5)
-shape = SubResource("RectangleShape2D_0rbjc")
-
-[node name="Sprite2D" type="Sprite2D" parent="World/Step_3_6" unique_id=4615926]
-texture_filter = 2
-position = Vector2(-8, 3)
-scale = Vector2(0.28125, 0.25)
-texture = ExtResource("5_ic4mk")
-centered = false
-
-[node name="Step_3_7" type="StaticBody2D" parent="World" unique_id=871041297]
-position = Vector2(2872, 120)
-collision_mask = 0
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="World/Step_3_7" unique_id=1589607862]
-shape = SubResource("RectangleShape2D_ydpeh")
-
-[node name="Sprite2D" type="Sprite2D" parent="World/Step_3_7" unique_id=2100838790]
-texture_filter = 2
-position = Vector2(-8, -3)
-scale = Vector2(0.25, 0.265625)
-texture = ExtResource("5_ic4mk")
-centered = false
-
-[node name="Step_3_8" type="StaticBody2D" parent="World" unique_id=86946091]
-position = Vector2(2872, 136)
-collision_mask = 0
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="World/Step_3_8" unique_id=661084994]
-shape = SubResource("RectangleShape2D_4ijyw")
-
-[node name="Sprite2D" type="Sprite2D" parent="World/Step_3_8" unique_id=1879447413]
-texture_filter = 2
-position = Vector2(-8, -8)
-scale = Vector2(0.25, 0.328125)
-texture = ExtResource("5_ic4mk")
-centered = false
-
-[node name="Step_3_9" type="StaticBody2D" parent="World" unique_id=307660658]
-position = Vector2(2872, 152)
-collision_mask = 0
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="World/Step_3_9" unique_id=1691197226]
-shape = SubResource("RectangleShape2D_q3ij1")
-
-[node name="Sprite2D" type="Sprite2D" parent="World/Step_3_9" unique_id=130974734]
-texture_filter = 2
-position = Vector2(-8, -10)
-scale = Vector2(0.25, 0.34375018)
-texture = ExtResource("5_ic4mk")
-centered = false
-
-[node name="Step_4_5" type="StaticBody2D" parent="World" unique_id=1513496292]
-position = Vector2(2888, 88)
-collision_mask = 0
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="World/Step_4_5" unique_id=984261347]
-position = Vector2(-0.5, 16.5)
-shape = SubResource("RectangleShape2D_s0i0e")
-
-[node name="Sprite2D" type="Sprite2D" parent="World/Step_4_5" unique_id=1333567133]
-texture_filter = 2
-position = Vector2(-9, 7)
-scale = Vector2(0.265625, 0.265625)
-texture = ExtResource("5_ic4mk")
-centered = false
-
-[node name="Step_4_6" type="StaticBody2D" parent="World" unique_id=1891039178]
-position = Vector2(2888, 104)
-collision_mask = 0
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="World/Step_4_6" unique_id=1184240924]
-position = Vector2(1, 11)
-shape = SubResource("RectangleShape2D_l80rh")
-
-[node name="Sprite2D" type="Sprite2D" parent="World/Step_4_6" unique_id=1528320128]
-texture_filter = 2
-position = Vector2(-8, 3)
-scale = Vector2(0.25, 0.25)
-texture = ExtResource("5_ic4mk")
-centered = false
-
-[node name="Step_4_7" type="StaticBody2D" parent="World" unique_id=585876498]
-position = Vector2(2888, 120)
-collision_mask = 0
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="World/Step_4_7" unique_id=1887457074]
-shape = SubResource("RectangleShape2D_ihffa")
-
-[node name="Sprite2D" type="Sprite2D" parent="World/Step_4_7" unique_id=1710711273]
-texture_filter = 2
-position = Vector2(-8, -3)
-scale = Vector2(0.25, 0.28125)
-texture = ExtResource("5_ic4mk")
-centered = false
-
-[node name="Step_4_8" type="StaticBody2D" parent="World" unique_id=1867586250]
-position = Vector2(2888, 136)
-collision_mask = 0
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="World/Step_4_8" unique_id=1452494427]
-shape = SubResource("RectangleShape2D_7iuqx")
-
-[node name="Sprite2D" type="Sprite2D" parent="World/Step_4_8" unique_id=1650509408]
+[node name="Sprite2D" type="Sprite2D" parent="World/Step_1_8" unique_id=1072196698]
 texture_filter = 2
 position = Vector2(-8, -8)
 scale = Vector2(0.25, 0.34375)
 texture = ExtResource("5_ic4mk")
 centered = false
 
-[node name="Step_4_9" type="StaticBody2D" parent="World" unique_id=608220149]
-position = Vector2(2888, 152)
+[node name="Step_1_9" type="StaticBody2D" parent="World" unique_id=1672474435]
+position = Vector2(2840, 152)
 collision_mask = 0
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="World/Step_4_9" unique_id=1790569886]
-shape = SubResource("RectangleShape2D_d3jmc")
+[node name="CollisionShape2D" type="CollisionShape2D" parent="World/Step_1_9" unique_id=1229692235]
+shape = SubResource("RectangleShape2D_y2ehx")
 
-[node name="Sprite2D" type="Sprite2D" parent="World/Step_4_9" unique_id=274996550]
+[node name="Sprite2D" type="Sprite2D" parent="World/Step_1_9" unique_id=2113714202]
 texture_filter = 2
-position = Vector2(-8, -10)
-scale = Vector2(0.25, 0.35937497)
+position = Vector2(-8, -9)
+scale = Vector2(0.25, 0.328125)
 texture = ExtResource("5_ic4mk")
 centered = false
 
-[node name="FlagPole" type="Sprite2D" parent="World" unique_id=2031178680]
-position = Vector2(3088, 1)
+[node name="Step_2_7" type="StaticBody2D" parent="World" unique_id=1593134357]
+position = Vector2(2856, 120)
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="World/Step_2_7" unique_id=987286519]
+position = Vector2(0, 1.5)
+shape = SubResource("RectangleShape2D_qdvhw")
+
+[node name="Sprite2D" type="Sprite2D" parent="World/Step_2_7" unique_id=368508549]
+texture_filter = 2
+position = Vector2(-8, -8)
+scale = Vector2(0.25, 0.3749999)
+texture = ExtResource("5_ic4mk")
+centered = false
+
+[node name="Step_2_8" type="StaticBody2D" parent="World" unique_id=49935197]
+position = Vector2(2856, 136)
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="World/Step_2_8" unique_id=935272889]
+shape = SubResource("RectangleShape2D_ligu8")
+
+[node name="Sprite2D" type="Sprite2D" parent="World/Step_2_8" unique_id=1324470912]
+texture_filter = 2
+position = Vector2(-8, -8)
+scale = Vector2(0.25, 0.359375)
+texture = ExtResource("5_ic4mk")
+centered = false
+
+[node name="Step_2_9" type="StaticBody2D" parent="World" unique_id=1475159875]
+position = Vector2(2856, 152)
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="World/Step_2_9" unique_id=683583972]
+shape = SubResource("RectangleShape2D_6lhwx")
+
+[node name="Sprite2D" type="Sprite2D" parent="World/Step_2_9" unique_id=1584357913]
+texture_filter = 2
+position = Vector2(-8, -9.000004)
+scale = Vector2(0.25, 0.32812506)
+texture = ExtResource("5_ic4mk")
+centered = false
+
+[node name="Step_3_6" type="StaticBody2D" parent="World" unique_id=1798303921]
+position = Vector2(2872, 104)
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="World/Step_3_6" unique_id=327360608]
+position = Vector2(0, 1.5)
+shape = SubResource("RectangleShape2D_0rbjc")
+
+[node name="Sprite2D" type="Sprite2D" parent="World/Step_3_6" unique_id=758073764]
+texture_filter = 2
+position = Vector2(-8, -8)
+scale = Vector2(0.25, 0.375)
+texture = ExtResource("5_ic4mk")
+centered = false
+
+[node name="Step_3_7" type="StaticBody2D" parent="World" unique_id=30799915]
+position = Vector2(2872, 120)
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="World/Step_3_7" unique_id=1254820938]
+shape = SubResource("RectangleShape2D_ydpeh")
+
+[node name="Sprite2D" type="Sprite2D" parent="World/Step_3_7" unique_id=1613687903]
+texture_filter = 2
+position = Vector2(-8, -8)
+scale = Vector2(0.25, 0.375)
+texture = ExtResource("5_ic4mk")
+centered = false
+
+[node name="Step_3_8" type="StaticBody2D" parent="World" unique_id=963092805]
+position = Vector2(2872, 136)
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="World/Step_3_8" unique_id=2033424002]
+shape = SubResource("RectangleShape2D_4ijyw")
+
+[node name="Sprite2D" type="Sprite2D" parent="World/Step_3_8" unique_id=817172055]
+texture_filter = 2
+position = Vector2(-8, -8)
+scale = Vector2(0.25, 0.359375)
+texture = ExtResource("5_ic4mk")
+centered = false
+
+[node name="Step_3_9" type="StaticBody2D" parent="World" unique_id=1697855966]
+position = Vector2(2872, 152)
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="World/Step_3_9" unique_id=1959488601]
+shape = SubResource("RectangleShape2D_q3ij1")
+
+[node name="Sprite2D" type="Sprite2D" parent="World/Step_3_9" unique_id=505571259]
+texture_filter = 2
+position = Vector2(-8, -8)
+scale = Vector2(0.25, 0.3125)
+texture = ExtResource("5_ic4mk")
+centered = false
+
+[node name="Step_4_5" type="StaticBody2D" parent="World" unique_id=158487147]
+position = Vector2(2888, 88)
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="World/Step_4_5" unique_id=866075792]
+position = Vector2(0, 6)
+shape = SubResource("RectangleShape2D_s0i0e")
+
+[node name="Sprite2D" type="Sprite2D" parent="World/Step_4_5" unique_id=1331681350]
+texture_filter = 2
+position = Vector2(-8, -4.000004)
+scale = Vector2(0.25, 0.31250006)
+texture = ExtResource("5_ic4mk")
+centered = false
+
+[node name="Step_4_6" type="StaticBody2D" parent="World" unique_id=1760960403]
+position = Vector2(2888, 104)
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="World/Step_4_6" unique_id=703935251]
+shape = SubResource("RectangleShape2D_l80rh")
+
+[node name="Sprite2D" type="Sprite2D" parent="World/Step_4_6" unique_id=817920121]
+texture_filter = 2
+position = Vector2(-8, -8)
+scale = Vector2(0.25, 0.390625)
+texture = ExtResource("5_ic4mk")
+centered = false
+
+[node name="Step_4_7" type="StaticBody2D" parent="World" unique_id=1567876477]
+position = Vector2(2888, 120)
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="World/Step_4_7" unique_id=1216844256]
+shape = SubResource("RectangleShape2D_ihffa")
+
+[node name="Sprite2D" type="Sprite2D" parent="World/Step_4_7" unique_id=1681971623]
+texture_filter = 2
+position = Vector2(-8, -8.000001)
+scale = Vector2(0.25, 0.375)
+texture = ExtResource("5_ic4mk")
+centered = false
+
+[node name="Step_4_8" type="StaticBody2D" parent="World" unique_id=288216983]
+position = Vector2(2888, 136)
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="World/Step_4_8" unique_id=2110328190]
+shape = SubResource("RectangleShape2D_7iuqx")
+
+[node name="Sprite2D" type="Sprite2D" parent="World/Step_4_8" unique_id=1281872608]
+texture_filter = 2
+position = Vector2(-8, -8)
+scale = Vector2(0.25, 0.359375)
+texture = ExtResource("5_ic4mk")
+centered = false
+
+[node name="Step_4_9" type="StaticBody2D" parent="World" unique_id=521664809]
+position = Vector2(2888, 152)
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="World/Step_4_9" unique_id=1931584509]
+shape = SubResource("RectangleShape2D_d3jmc")
+
+[node name="Sprite2D" type="Sprite2D" parent="World/Step_4_9" unique_id=1275059296]
+texture_filter = 2
+position = Vector2(-8, -8)
+scale = Vector2(0.25, 0.3125)
+texture = ExtResource("5_ic4mk")
+centered = false
+
+[node name="FlagPole" type="Sprite2D" parent="World" unique_id=87701500]
+position = Vector2(3040, 0)
 texture = ExtResource("13_lfb78")
 centered = false
 
-[node name="Flag" type="Sprite2D" parent="World" unique_id=1689164799]
+[node name="Flag" type="Sprite2D" parent="World" unique_id=352532022]
 texture_filter = 2
-position = Vector2(3061.9998, 19)
-scale = Vector2(0.7187543, 0.59375)
+position = Vector2(3023.0002, 17)
+scale = Vector2(0.515625, 0.453125)
 texture = ExtResource("14_68qtp")
 centered = false
 
-[node name="Castle" type="Sprite2D" parent="World" unique_id=1402611211]
+[node name="Castle" type="Sprite2D" parent="World" unique_id=1817049772]
 texture_filter = 2
-position = Vector2(3152, 80)
+position = Vector2(3054, 80)
 scale = Vector2(0.25, 0.25)
 texture = ExtResource("15_yjy2q")
 centered = false
 
-[node name="Player" parent="World" unique_id=359019782 instance=ExtResource("16_bxt2t")]
+[node name="Player" parent="World" unique_id=1623854916 instance=ExtResource("16_bxt2t")]
 position = Vector2(48, 160)
 
-[node name="Camera2D" type="Camera2D" parent="." unique_id=945478540]
+[node name="Camera2D" type="Camera2D" parent="." unique_id=568087686]
 position = Vector2(160, 90)
 limit_left = 0
 limit_top = 0
 limit_right = 3520
 limit_bottom = 192
 
-[node name="HUD" type="CanvasLayer" parent="." unique_id=1916474716]
+[node name="HUD" type="CanvasLayer" parent="." unique_id=651824510]
 layer = 10
 
-[node name="Score" type="Label" parent="HUD" unique_id=1950765571]
+[node name="Score" type="Label" parent="HUD" unique_id=417017673]
 offset_left = 8.0
 offset_top = 4.0
 offset_right = 168.0
@@ -1134,10 +1140,11 @@ theme_override_colors/font_color = Color(1, 1, 1, 1)
 theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
 theme_override_constants/shadow_offset_x = 1
 theme_override_constants/shadow_offset_y = 1
+theme_override_fonts/font = ExtResource("18_dp3eg")
 theme_override_font_sizes/font_size = 10
 text = "счёт 000000"
 
-[node name="Coins" type="Label" parent="HUD" unique_id=1657750688]
+[node name="Coins" type="Label" parent="HUD" unique_id=1329260558]
 offset_left = 8.0
 offset_top = 16.0
 offset_right = 168.0
@@ -1146,10 +1153,11 @@ theme_override_colors/font_color = Color(1, 1, 1, 1)
 theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
 theme_override_constants/shadow_offset_x = 1
 theme_override_constants/shadow_offset_y = 1
+theme_override_fonts/font = ExtResource("18_dp3eg")
 theme_override_font_sizes/font_size = 10
 text = "монеты x00"
 
-[node name="Lives" type="Label" parent="HUD" unique_id=1309069363]
+[node name="Lives" type="Label" parent="HUD" unique_id=1955139463]
 offset_left = 8.0
 offset_top = 28.0
 offset_right = 168.0
@@ -1158,10 +1166,11 @@ theme_override_colors/font_color = Color(1, 1, 1, 1)
 theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
 theme_override_constants/shadow_offset_x = 1
 theme_override_constants/shadow_offset_y = 1
+theme_override_fonts/font = ExtResource("18_dp3eg")
 theme_override_font_sizes/font_size = 10
 text = "жизни 3"
 
-[node name="Win" type="Label" parent="HUD" unique_id=592132696]
+[node name="Win" type="Label" parent="HUD" unique_id=2094483056]
 visible = false
 offset_top = 70.0
 offset_right = 320.0
@@ -1170,6 +1179,7 @@ theme_override_colors/font_color = Color(1, 1, 1, 1)
 theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
 theme_override_constants/shadow_offset_x = 1
 theme_override_constants/shadow_offset_y = 1
+theme_override_fonts/font = ExtResource("18_dp3eg")
 theme_override_font_sizes/font_size = 10
 text = "уровень пройден!"
 horizontal_alignment = 1

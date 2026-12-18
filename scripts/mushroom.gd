@@ -1,5 +1,4 @@
 extends CharacterBody2D
-## Гриб: вылезает из ?-блока и бегает. Даёт большого Марио.
 
 const GRAVITY := 900.0
 const SPEED := 40.0

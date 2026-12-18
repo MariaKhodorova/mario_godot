@@ -1,5 +1,4 @@
 extends Control
-## Меню. Заголовок и кнопки лежат в scenes/menu.tscn — тут только действия.
 
 
 func _ready() -> void:

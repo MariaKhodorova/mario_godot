@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://byst3lmmmnvju" path="res://scripts/menu.gd" id="1_rw4p8"]
 [ext_resource type="Texture2D" uid="uid://cgq5nlm7gyn42" path="res://assets/sprites/Mario_Big_Idle.png" id="2_4wp00"]
+[ext_resource type="FontFile" uid="uid://bnubox2fg01fg" path="res://assets/font/RubikBubbles-Regular.ttf" id="2_4ytvr"]
 [ext_resource type="Texture2D" uid="uid://bj3g3lcn71kf7" path="res://assets/sprites/Koopa_Walk1.png" id="3_mhnvy"]
 [ext_resource type="Texture2D" uid="uid://br0yl864jo44q" path="res://assets/sprites/Goomba_Walk1.png" id="4_4ytvr"]
 
@@ -10,6 +11,8 @@ layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
 script = ExtResource("1_rw4p8")
 
 [node name="Background" type="ColorRect" parent="." unique_id=204995303]
@@ -28,6 +31,7 @@ theme_override_colors/font_color = Color(1, 1, 1, 1)
 theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
 theme_override_constants/shadow_offset_x = 2
 theme_override_constants/shadow_offset_y = 2
+theme_override_fonts/font = ExtResource("2_4ytvr")
 theme_override_font_sizes/font_size = 30
 text = "Марио"
 horizontal_alignment = 1
@@ -43,6 +47,7 @@ offset_left = 120.0
 offset_top = 78.0
 offset_right = 220.0
 offset_bottom = 106.0
+theme_override_fonts/font = ExtResource("2_4ytvr")
 theme_override_font_sizes/font_size = 12
 text = "Играть"
 
@@ -52,6 +57,7 @@ offset_left = 120.0
 offset_top = 110.0
 offset_right = 220.0
 offset_bottom = 138.0
+theme_override_fonts/font = ExtResource("2_4ytvr")
 theme_override_font_sizes/font_size = 12
 text = "Выход"
 

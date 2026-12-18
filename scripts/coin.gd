@@ -1,5 +1,4 @@
 extends Area2D
-## Монета: висит, качается, собирается.
 
 var main = null
 var time := 0.0

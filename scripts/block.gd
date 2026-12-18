@@ -1,5 +1,4 @@
 extends StaticBody2D
-## Кирпич и ?-блок. Бьётся головой снизу. Вид задаётся в сцене.
 
 const TEX_BRICK := preload("res://assets/sprites/Brick.png")
 const TEX_MYSTERY := preload("res://assets/sprites/MysteryBlock.png")
